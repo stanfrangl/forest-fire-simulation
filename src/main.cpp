@@ -44,12 +44,24 @@ int main(int, char**) {
     // Update objects
     const int rowOffSets[] = {-1, -1, -1, 0, 0, 1, 1, 1};
     const int colOffSets[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+    int fireCountArray[Tiles.size()];
     for (int i = 0; i < Tiles.size(); i++) {
       int row = i / Columns;
       int col = i % Columns;
-    }
-    for (auto& MyTile : Tiles) {
-      MyTile.Update(rng);
+      int fireCount = 0;
+      for (int j = 0; j < 8; j++) {
+        int inspectRow = row + rowOffSets[j];
+        int inspectCol = col + colOffSets[j];
+        if  (0 > inspectRow || inspectRow >= Rows
+          || 0 > inspectCol || inspectCol >= Columns) continue;
+        int inspectTile = inspectCol + inspectRow * Columns;
+        if (Tiles[inspectTile].GetStatus() == Status::burning) fireCount++;
+        }
+      fireCountArray[i] = fireCount;
+      }
+
+    for (int i = 0; i < Tiles.size(); i++) {
+      Tiles[i].Update(rng, fireCountArray[i]);
     }
     // Render background
     GameWindow.render();
@@ -60,6 +72,7 @@ int main(int, char**) {
     // Swap buffer
     GameWindow.update();
     SDL_Delay(100);
+
   }
 
   // shutdown

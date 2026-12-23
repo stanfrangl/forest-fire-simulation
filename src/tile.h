@@ -24,7 +24,9 @@ class tile {
                 colour
             );
         };
-        void Update(std::mt19937& rng) {
+        void Update(std::mt19937& rng, int fireCount) {
+            double updatedGrowingToBurning = growingToBurning + 0.05 * fireCount;
+            double updatedMatureToBurning  = matureToBurning  + 0.05 * fireCount;
             if (status == Status::burning) {
                 if ((type == Type::mature) && std::bernoulli_distribution{matureBurnout}(rng)) {
                     SetStatus(Status::alive);
@@ -42,10 +44,10 @@ class tile {
                      break;
                 case Type::growing:
                     if (std::bernoulli_distribution{growingToMature}(rng)) SetType(Type::mature); 
-                    else if (std::bernoulli_distribution{growingToBurning}(rng)) SetStatus(Status::burning); 
+                    else if (std::bernoulli_distribution{updatedGrowingToBurning}(rng)) SetStatus(Status::burning); 
                      break;
                 case Type::mature:
-                    if (std::bernoulli_distribution{matureToBurning}(rng)) SetStatus(Status::burning); 
+                    if (std::bernoulli_distribution{updatedMatureToBurning}(rng)) SetStatus(Status::burning); 
                      break;
                 case Type::ash:
                     if (std::bernoulli_distribution{ashToGrowing}(rng)) SetType(Type::growing);
