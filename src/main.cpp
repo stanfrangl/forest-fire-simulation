@@ -2,8 +2,8 @@
 #include <SDL3/SDL_main.h>
 #include <vector>
 #include <random>
-#include "Window.h"
-#include "tile.h"
+#include "render/Window.h"
+#include "sim/tile.h"
 
 int main(int, char**) {
   // initialisation

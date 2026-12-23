@@ -25,7 +25,12 @@ set(
 
 add_executable(forestSimulation
   src/main.cpp
+  src/app/App.cpp
+  src/render/renderer.cpp
+  src/sim/Simulation.cpp
 )
+
+target_include_directories(forestSimulation PRIVATE src)
 
 if(APPLE)
   set_target_properties(forestSimulation PROPERTIES
