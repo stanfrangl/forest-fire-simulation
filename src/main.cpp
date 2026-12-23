@@ -59,7 +59,6 @@ int main(int, char**) {
         }
       fireCountArray[i] = fireCount;
       }
-
     for (int i = 0; i < Tiles.size(); i++) {
       Tiles[i].Update(rng, fireCountArray[i]);
     }
@@ -71,7 +70,7 @@ int main(int, char**) {
     }
     // Swap buffer
     GameWindow.update();
-    SDL_Delay(100);
+    SDL_Delay(5);
 
   }
 
